@@ -103,7 +103,7 @@ export const CalendarBoard: React.FC<CalendarBoardProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-[#2B0811] via-[#3E0D19] to-[#122C20] text-[#FAF5EB] pb-16 overflow-x-hidden">
+    <div className="relative min-h-screen bg-gradient-to-b from-[#2B0811] via-[#3E0D19] to-[#141233] text-[#FAF5EB] pb-16 overflow-x-hidden">
       <FairyLights className="relative z-20" />
       <Snowfall />
 
@@ -112,7 +112,7 @@ export const CalendarBoard: React.FC<CalendarBoardProps> = ({
           <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs sm:text-sm text-[#FAF5EB]">
               <Eye className="w-4 h-4 text-[#E2BA64] shrink-0" aria-hidden="true" />
-              <span>Creator preview · All 24 doors unlocked for you</span>
+              <span>Creator preview · All 31 doors unlocked for you</span>
             </div>
             <div className="flex items-center gap-2">
               {onShowEnvelopePreview && (
@@ -165,7 +165,7 @@ export const CalendarBoard: React.FC<CalendarBoardProps> = ({
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#F3E8D6]/75">
-              <span className="tabular-nums">{openedCount} of 24 doors opened</span>
+              <span className="tabular-nums">{openedCount} of 31 doors opened</span>
               <span aria-hidden="true">·</span>
               <span>Time zone: {recipientTimezone}</span>
             </div>
@@ -201,8 +201,8 @@ export const CalendarBoard: React.FC<CalendarBoardProps> = ({
           </div>
         )}
 
-        {/* 24 Gift-Box Doors */}
-        <section aria-label="24 Advent Doors" className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        {/* 31 Gift-Box Doors */}
+        <section aria-label="31 doors" className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {doors.map((door) => (
             <GiftDoorTile
               key={door.door_number}

@@ -181,7 +181,7 @@ Deno.serve(async (req) => {
 
   if (payload.action === 'open_door') {
     const doorNumber = Number(payload.door_number);
-    if (!Number.isInteger(doorNumber) || doorNumber < 1 || doorNumber > 24) {
+    if (!Number.isInteger(doorNumber) || doorNumber < 1 || doorNumber > 31) {
       return jsonResponse({error: 'Invalid door number.'}, 400);
     }
 
@@ -263,7 +263,7 @@ Deno.serve(async (req) => {
     .order('door_number', {ascending: true});
 
   if (doorsError || !doors) {
-    return jsonResponse({error: 'Unable to load the advent doors.'}, 500);
+    return jsonResponse({error: 'Unable to load the doors.'}, 500);
   }
 
   const sanitizedDoors = await Promise.all(

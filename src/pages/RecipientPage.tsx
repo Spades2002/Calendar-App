@@ -100,7 +100,7 @@ export const RecipientPage: React.FC<RecipientPageProps> = ({token, onGoHome}) =
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-[#2B0811] to-[#122D20] text-[#FAF5EB] flex flex-col">
+      <div className="min-h-screen bg-gradient-to-b from-[#2B0811] to-[#141233] text-[#FAF5EB] flex flex-col">
         <FairyLights />
         <div className="flex-1 flex flex-col items-center justify-center gap-3 px-4 text-center">
           <Loader2 className="w-7 h-7 animate-spin text-[#E5C16C]" aria-hidden="true" />
@@ -115,7 +115,7 @@ export const RecipientPage: React.FC<RecipientPageProps> = ({token, onGoHome}) =
   // A failed background refresh keeps the calendar already on screen
   if (!data) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-[#2B0811] to-[#122D20] text-[#FAF5EB] flex flex-col">
+      <div className="min-h-screen bg-gradient-to-b from-[#2B0811] to-[#141233] text-[#FAF5EB] flex flex-col">
         <FairyLights />
         <main className="flex-1 flex items-center justify-center px-4 py-10">
           <div className="w-full max-w-md rounded-3xl bg-[#FAF5EB] text-[#2B0B13] p-7 text-center space-y-4 shadow-2xl border border-[#C89B3C]/40">

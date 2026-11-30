@@ -1,3 +1,4 @@
+import {BIG_DAY} from '../lib/time';
 import React, {useEffect, useRef, useState} from 'react';
 import {
   Check,
@@ -389,7 +390,7 @@ export const DoorEditorModal: React.FC<DoorEditorModalProps> = ({
         <div className="px-6 py-4 bg-[#F3E8D6] border-b border-[#4A0E1B]/12 flex items-center justify-between gap-4">
           <div>
             <h2 id="door-editor-title" className="font-display text-xl font-semibold text-[#3C0B17]">
-              Door {door.door_number} · {door.door_number === 24 ? 'The big day' : `${door.door_number} December`}
+              Door {door.door_number} · {door.door_number === BIG_DAY ? 'Graduation day' : `${door.door_number} December`}
             </h2>
             <p className="text-xs text-[#4A0E1B]/70 mt-0.5 flex items-center gap-2">
               <span>For {recipientName}</span>
@@ -723,7 +724,7 @@ export const DoorEditorModal: React.FC<DoorEditorModalProps> = ({
                   maxLength={1000}
                   value={textContent}
                   onChange={(e) => setTextContent(e.target.value)}
-                  placeholder="Redeemable any wintry weekend of your choice…"
+                  placeholder="Redeemable any weekend of your choice…"
                   className="w-full rounded-xl bg-white border border-[#4A0E1B]/20 px-3.5 py-2.5 text-sm text-[#2B0B13]"
                 />
               </div>
@@ -737,7 +738,7 @@ export const DoorEditorModal: React.FC<DoorEditorModalProps> = ({
                   maxLength={80}
                   value={voucherCode}
                   onChange={(e) => setVoucherCode(e.target.value)}
-                  placeholder="e.g. VALID-ALL-WINTER"
+                  placeholder="e.g. MISCHIEF-AND-CAKE"
                   className="w-full min-h-[44px] rounded-xl bg-white border border-[#4A0E1B]/20 px-3.5 py-2.5 text-sm font-mono text-[#2B0B13]"
                 />
               </div>

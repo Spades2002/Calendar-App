@@ -24,7 +24,7 @@ export default defineConfig(() => {
           name: 'Little Doors',
           short_name: 'Little Doors',
           description:
-            'A personalised Christmas advent calendar with 24 little doors made for someone you love.',
+            'An enchanted December calendar with 31 little doors made for someone you love.',
           theme_color: '#420E1B',
           background_color: '#FAF5EB',
           display: 'standalone',

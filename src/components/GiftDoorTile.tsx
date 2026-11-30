@@ -1,3 +1,4 @@
+import {BIG_DAY} from '../lib/time';
 import React from 'react';
 import {motion, useReducedMotion} from 'motion/react';
 import {Check, Gift, Image as ImageIcon, Lock, Mic, Ticket, Type, Video} from 'lucide-react';
@@ -42,12 +43,13 @@ const DOOR_THEMES: WrapTheme[] = [
 
 // Asymmetric gift-box sizing across mobile (2-col) and desktop (4-col)
 function getDoorSpanClass(doorNumber: number): string {
-  if (doorNumber === 24) {
+  if (doorNumber === BIG_DAY) {
     return 'col-span-2 sm:col-span-4 min-h-[168px] sm:min-h-[192px]';
   }
   switch (doorNumber) {
     case 1:
     case 12:
+    case 17:
     case 19:
       return 'col-span-2 min-h-[136px] sm:min-h-[152px]';
     case 6:
@@ -56,7 +58,6 @@ function getDoorSpanClass(doorNumber: number): string {
       return 'col-span-1 sm:col-span-2 min-h-[136px] sm:min-h-[152px]';
     case 4:
     case 9:
-    case 17:
       return 'col-span-1 min-h-[152px] sm:min-h-[164px]';
     default:
       return 'col-span-1 min-h-[128px] sm:min-h-[144px]';
@@ -141,7 +142,7 @@ export const GiftDoorTile: React.FC<GiftDoorTileProps> = ({
   onSelect,
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const isBigDay = door.door_number === 24;
+  const isBigDay = door.door_number === BIG_DAY;
   const spanClass = getDoorSpanClass(door.door_number);
   const unlockAtMs = Date.parse(door.unlock_at_utc);
   const msRemaining = Math.max(0, unlockAtMs - serverAlignedNowMs);
@@ -162,10 +163,10 @@ export const GiftDoorTile: React.FC<GiftDoorTileProps> = ({
             : undefined
         }
         transition={{duration: 0.4}}
-        aria-label={`Door 24, The big day${door.is_unlocked ? (door.is_opened ? ', opened' : ', unlocked and ready to open') : ', locked'}`}
+        aria-label={`Door ${BIG_DAY}, Graduation day${door.is_unlocked ? (door.is_opened ? ', opened' : ', unlocked and ready to open') : ', locked'}`}
         className={`${spanClass} group relative rounded-2xl overflow-hidden text-left p-5 sm:p-6 shadow-[0_14px_34px_rgba(0,0,0,0.32)] border-2 border-[#FCE39D]/70 bg-gradient-to-br from-[#F2D27B] via-[#D8AA45] to-[#AE7E20] text-[#2B0B13] focus-visible:ring-2 focus-visible:ring-[#FAF5EB]`}
       >
-        {/* Satin burgundy ribbons on Door 24 */}
+        {/* Satin burgundy ribbons on the big day */}
         {!door.is_opened && (
           <>
             <div
@@ -184,7 +185,7 @@ export const GiftDoorTile: React.FC<GiftDoorTileProps> = ({
             <div className="inline-flex items-center gap-2.5 bg-[#FAF5EB]/90 px-3 py-1.5 rounded-xl border border-[#7B1323]/20 shadow-sm">
               <GoldStar className="w-5 h-5 shrink-0" />
               <span className="font-display text-2xl sm:text-3xl font-bold text-[#4A0E1B] tabular-nums leading-none">
-                24
+                {BIG_DAY}
               </span>
             </div>
 
@@ -208,14 +209,14 @@ export const GiftDoorTile: React.FC<GiftDoorTileProps> = ({
           <div className="bg-[#FAF5EB]/92 rounded-xl px-4 py-3 border border-[#7B1323]/15 shadow-sm flex items-center justify-between gap-3">
             <div>
               <p className="font-display text-xl sm:text-2xl font-bold text-[#3D0B17]">
-                The big day
+                Graduation day
               </p>
               <p className="text-xs text-[#4A0E1B]/75 mt-0.5">
                 {door.is_opened
-                  ? door.title || '24 December · Tap to view again'
+                  ? door.title || '18 December · Tap to view again'
                   : door.is_unlocked
-                    ? '24 December · Ready to open'
-                    : 'Unlocks 00:00 on 24 December'}
+                    ? '18 December · Ready to open'
+                    : 'Unlocks 00:00 on 18 December'}
               </p>
             </div>
             <ContentIcon className="w-5 h-5 text-[#9E1B24] shrink-0" aria-hidden="true" />

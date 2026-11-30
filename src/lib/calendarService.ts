@@ -208,7 +208,7 @@ export const calendarService = {
       .order('door_number', {ascending: true});
 
     if (doorsError || !doors) {
-      throw new Error('Could not load the 24 doors.');
+      throw new Error('Could not load the doors.');
     }
 
     const {data: allUserCalendars} = await supabase

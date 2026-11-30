@@ -1,4 +1,6 @@
 export const CALENDAR_YEAR = 2026;
+export const TOTAL_DOORS = 31;
+export const BIG_DAY = 18; // Graduation day
 export const CALENDAR_MONTH_INDEX = 11; // December (0-indexed)
 
 export function detectBrowserTimeZone(): string {

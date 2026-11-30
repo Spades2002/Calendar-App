@@ -1,11 +1,11 @@
 # Little Doors
 
-A mobile-first, personalised 24-door digital Christmas advent calendar that you make and send to someone you love. Built with React, TypeScript, Vite, Tailwind CSS, and Supabase (Auth, Postgres, Storage, and Edge Functions), ready to host completely free on **Supabase** and **Cloudflare Pages**.
+A mobile-first, personalised 31-door enchanted December calendar that you make and send to someone you love. Built with React, TypeScript, Vite, Tailwind CSS, and Supabase (Auth, Postgres, Storage, and Edge Functions), ready to host completely free on **Supabase** and **Cloudflare Pages**.
 
 ## What is included
 
-- **Creator studio**: Sign in with email and password, set the recipient's and sender's names, fill 24 doors with automatic saving, compress photos automatically, upload videos (up to 25 MB) and voice notes (up to 5 MB) or record voice notes in your browser, craft keepsake vouchers, check storage used, preview all 24 doors unlocked, and create a private unguessable link. Doors stay editable even after sending.
-- **Recipient experience**: No account or app store required. Opens to a wax-sealed envelope (*"Someone has made something for you"*), reveals *"For [name]"* and *"made by [sender]"* with 24 gift-wrapped doors and a large gold *"The big day"* Door 24.
+- **Creator studio**: Sign in with email and password, set the recipient's and sender's names, fill 31 doors with automatic saving, compress photos automatically, upload videos (up to 25 MB) and voice notes (up to 5 MB) or record voice notes in your browser, craft keepsake vouchers, check storage used, preview all 31 doors unlocked, and create a private unguessable link. Doors stay editable even after sending.
+- **Recipient experience**: No account or app store required. Opens to a wax-sealed envelope (*"Someone has made something for you"*), reveals *"For [name]"* and *"made by [sender]"* with 31 doors and a large gold *"Graduation day"* Door 18.
 - **Midnight unlocking in her time zone**: Detects her time zone once via `Intl` on first open and locks it on the server. Each door `N` unlocks at `00:00` on `N December 2026` using server time (never the device clock), refreshing automatically at midnight and when reopened.
 - **Security & privacy**: Strict Row Level Security on Postgres and a private `calendar-media` storage bucket. Recipients only receive unlocked content and 5-minute signed media URLs through the `recipient-calendar` Edge Function.
 - **Installable PWA**: Works standalone on iPhone and Android home screens, reopening her calendar directly.
@@ -29,7 +29,7 @@ A mobile-first, personalised 24-door digital Christmas advent calendar that you 
    - Open **SQL Editor** in the left sidebar of Supabase and click **New query**.
    - Open `supabase/migrations/001_initial_schema.sql` from this repository, copy its entire contents, paste it into the SQL Editor, and click **Run**.
    - This creates:
-     - `public.calendars` and `public.doors` tables with automatic 24-door seeding
+     - `public.calendars` and `public.doors` tables with automatic door seeding (then run `002_31_doors.sql` for 31 doors)
      - Row Level Security policies so creators can only access their own calendars
      - A private `calendar-media` storage bucket (25 MB file cap) with folder-scoped storage policies
 

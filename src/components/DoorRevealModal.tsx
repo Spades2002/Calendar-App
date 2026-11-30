@@ -1,3 +1,4 @@
+import {BIG_DAY} from '../lib/time';
 import React, {useState} from 'react';
 import {motion, useReducedMotion} from 'motion/react';
 import {Clock, Gift, ImageOff, Lock, Sparkles, Ticket, X} from 'lucide-react';
@@ -45,13 +46,13 @@ export const DoorRevealModal: React.FC<DoorRevealModalProps> = ({
         {/* Header bar */}
         <div
           className={`px-6 py-4 flex items-center justify-between gap-4 border-b border-[#4A0E1B]/12 ${
-            door.door_number === 24
+            door.door_number === BIG_DAY
               ? 'bg-gradient-to-r from-[#E5C16C]/45 to-[#FAF5EB]'
               : 'bg-[#F3E8D6]/70'
           }`}
         >
           <div className="flex items-center gap-2.5">
-            {door.door_number === 24 ? (
+            {door.door_number === BIG_DAY ? (
               <GoldStar className="w-5 h-5 shrink-0" />
             ) : (
               <span className="w-7 h-7 rounded-lg bg-[#4A0E1B] text-[#FAF5EB] font-display text-sm font-bold flex items-center justify-center tabular-nums">
@@ -60,8 +61,8 @@ export const DoorRevealModal: React.FC<DoorRevealModalProps> = ({
             )}
             <div>
               <h2 id="door-modal-title" className="font-display text-lg font-semibold text-[#3C0B17]">
-                {door.door_number === 24
-                  ? 'Door 24 · The big day'
+                {door.door_number === BIG_DAY
+                  ? 'Door 18 · Graduation day'
                   : `Door ${door.door_number} · ${door.door_number} December`}
               </h2>
               {isPreview && (

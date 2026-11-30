@@ -83,6 +83,7 @@ export const Snowfall: React.FC = () => {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
     >
+      <FloatingCandles />
       {SNOWFLAKES.map((flake, idx) => (
         <span
           key={idx}
@@ -101,31 +102,39 @@ export const Snowfall: React.FC = () => {
   );
 };
 
+// Candle and crescent moon emblem
 export const HollySprig: React.FC<{className?: string}> = ({className = 'w-12 h-12'}) => (
-  <svg
-    viewBox="0 0 64 64"
-    fill="none"
-    aria-hidden="true"
-    className={className}
-  >
-    <path
-      d="M31 33C24 26 14 25 8 29C12 34 11 40 8 44C15 44 24 41 31 33Z"
-      fill="#184730"
-    />
-    <path
-      d="M33 33C40 26 50 25 56 29C52 34 53 40 56 44C49 44 40 41 33 33Z"
-      fill="#1F593D"
-    />
-    <path
-      d="M32 31C30 22 33 13 39 9C40 15 44 19 49 20C43 25 38 29 32 31Z"
-      fill="#133A26"
-    />
-    <circle cx="30" cy="34" r="4.2" fill="#B61D29" />
-    <circle cx="36" cy="36" r="3.8" fill="#9E1B24" />
-    <circle cx="32" cy="29" r="3.6" fill="#C92835" />
-    <circle cx="28.8" cy="32.6" r="1.1" fill="#F8B4B9" />
-    <circle cx="31" cy="27.8" r="1" fill="#F8B4B9" />
+  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className={className}>
+    <path d="M47 8a14 14 0 1 0 11 22a11 11 0 1 1-11-22Z" fill="#D6A94A" />
+    <rect x="18" y="30" width="12" height="26" rx="3" fill="#EBDDBB" stroke="#A97B23" />
+    <ellipse cx="24" cy="21" rx="5" ry="9" fill="#F2A33A" />
+    <ellipse cx="24" cy="24" rx="2.2" ry="4.5" fill="#FFE59E" />
+    <path d="M12 57h24" stroke="#A97B23" strokeWidth="3" strokeLinecap="round" />
   </svg>
+);
+
+const CANDLES = [
+  {left: '4%', top: '14%', delay: '0s'},
+  {left: '15%', top: '48%', delay: '-2s'},
+  {left: '82%', top: '22%', delay: '-1s'},
+  {left: '93%', top: '58%', delay: '-3s'},
+  {left: '8%', top: '78%', delay: '-4s'},
+  {left: '88%', top: '84%', delay: '-2.5s'},
+];
+
+const FloatingCandles: React.FC = () => (
+  <>
+    {CANDLES.map((c) => (
+      <span
+        key={c.left}
+        className="animate-candle absolute opacity-60"
+        style={{left: c.left, top: c.top, animationDelay: c.delay}}
+      >
+        <span className="block mx-auto w-2 h-3.5 rounded-full bg-[#FFC861] shadow-[0_0_14px_6px_rgba(255,190,80,0.45)]" />
+        <span className="block w-2.5 h-9 rounded-sm bg-[#EBDDBB]" />
+      </span>
+    ))}
+  </>
 );
 
 export const GoldStar: React.FC<{className?: string}> = ({className = 'w-5 h-5'}) => (

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Fraunces", Georgia, serif;
+  --font-serif: "Cinzel", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Caveat", cursive;
 }
@@ -65,6 +65,15 @@
   animation: snowfall-drift linear infinite;
 }
 
+@keyframes candle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-candle {
+  animation: candle-float 6s ease-in-out infinite;
+}
+
 .animate-fairy-bulb {
   animation: fairy-glow 3.2s ease-in-out infinite;
 }
@@ -77,6 +86,10 @@
   .animate-snow {
     animation: none !important;
     display: none !important;
+  }
+
+  .animate-candle {
+    animation: none !important;
   }
 
   .animate-fairy-bulb {

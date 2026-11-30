@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">
+<rect width="600" height="480" fill="#141233"/>
+<g fill="#F4D78C"><circle cx="60" cy="60" r="2"/><circle cx="150" cy="35" r="1.5"/><circle cx="250" cy="80" r="2"/><circle cx="390" cy="40" r="1.5"/><circle cx="530" cy="150" r="2"/><circle cx="90" cy="180" r="1.5"/><circle cx="330" cy="110" r="1"/></g>
+<path d="M500 45a35 35 0 1 0 30 55a28 28 0 1 1-30-55z" fill="#F4D78C"/>
+<g><g fill="#F3E8D6"><rect x="110" y="95" width="14" height="60" rx="3"/><rect x="455" y="170" width="14" height="60" rx="3"/><rect x="205" y="45" width="12" height="48" rx="3"/></g><g fill="#FFB84D"><ellipse cx="117" cy="82" rx="6" ry="12"/><ellipse cx="462" cy="157" rx="6" ry="12"/><ellipse cx="211" cy="34" rx="5" ry="10"/></g></g>
+<rect x="140" y="170" width="320" height="205" rx="8" fill="#F3E6CC"/>
+<path d="M140 178L300 292L460 178" fill="none" stroke="#B89B62" stroke-width="3"/>
+<circle cx="300" cy="288" r="34" fill="#8A1522"/><path d="M300 266l6 15 16 1-12 11 4 16-14-9-14 9 4-16-12-11 16-1z" fill="#E5C16C"/>
+</svg>
