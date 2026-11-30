@@ -78,7 +78,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({onBack, onAuthenticated}) => 
               {mode === 'signin' ? 'Creator sign in' : 'Create your creator account'}
             </h1>
             <p className="text-sm text-[#4A0E1B]/75">
-              Sign in with your email and password to build and edit your advent calendars.
+              Sign in with your email and password to build and edit your calendars.
             </p>
           </div>
 

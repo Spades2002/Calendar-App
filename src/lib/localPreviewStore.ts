@@ -141,7 +141,7 @@ export const localPreviewStore = {
     writeJson(CALENDARS_KEY, calendars);
 
     const doors = readJson<DoorRecord[]>(DOORS_KEY, []);
-    for (let i = 1; i <= 24; i++) {
+    for (let i = 1; i <= 31; i++) {
       doors.push({
         id: crypto.randomUUID(),
         calendar_id: cal.id,

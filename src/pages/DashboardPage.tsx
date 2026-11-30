@@ -135,10 +135,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-3xl font-bold text-[#3C0B17]">
-              Your advent calendars
+              Your calendars
             </h1>
             <p className="text-sm text-[#4A0E1B]/75 mt-1">
-              Create a personalised 24-door calendar or continue wrapping an existing one.
+              Create a personalised 31-door calendar or continue wrapping an existing one.
             </p>
           </div>
 
@@ -224,10 +224,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   {creating ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                      <span>Setting up 24 doors…</span>
+                      <span>Setting up 31 doors…</span>
                     </>
                   ) : (
-                    <span>Start filling 24 doors</span>
+                    <span>Start filling 31 doors</span>
                   )}
                 </button>
                 {calendars.length > 0 && (
@@ -276,12 +276,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   <div className="pt-2 space-y-1.5">
                     <div className="flex items-center justify-between text-xs text-[#4A0E1B]/80">
                       <span>Doors filled</span>
-                      <span className="font-semibold tabular-nums">{cal.filled_count} / 24</span>
+                      <span className="font-semibold tabular-nums">{cal.filled_count} / 31</span>
                     </div>
                     <div className="h-2 rounded-full bg-[#4A0E1B]/10 overflow-hidden">
                       <div
                         className="h-full rounded-full bg-[#153827] transition-all"
-                        style={{width: `${(cal.filled_count / 24) * 100}%`}}
+                        style={{width: `${(cal.filled_count / 31) * 100}%`}}
                       />
                     </div>
                   </div>

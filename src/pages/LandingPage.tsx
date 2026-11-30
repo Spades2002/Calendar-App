@@ -71,9 +71,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               <div className="flex items-center gap-2 text-xs font-medium text-[#9E1B24]">
-                <span>24 personalised doors</span>
+                <span>31 enchanted doors</span>
                 <span aria-hidden="true">·</span>
-                <span>1 to 24 December 2026</span>
+                <span>1 to 31 December 2026</span>
                 <span aria-hidden="true">·</span>
                 <span>Free to make</span>
               </div>
@@ -83,7 +83,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </h1>
 
               <p className="text-base sm:text-lg text-[#4A0E1B]/85 leading-relaxed max-w-xl">
-                Wrap twenty-four personal surprises — notes, photographs, short videos, voice notes and keepsake vouchers — behind festive doors for someone you love. Send one private link; they open it straight in their browser with no account or app store needed.
+                Seal thirty-one personal surprises — notes, photographs, short videos, voice notes and keepsake vouchers — behind enchanted doors for someone you love. Send one private link; they open it straight in their browser with no account or app store needed.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -105,8 +105,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="lg:col-span-6 flex">
               <div className="relative w-full rounded-3xl overflow-hidden border border-[#C89B3C]/45 bg-[#153827] shadow-xl min-h-[280px] sm:min-h-[360px]">
                 <img
-                  src="/src/assets/images/hero_advent_keepsake_1796047199880.jpg"
-                  alt="A handmade cream cotton envelope with a crimson wax seal surrounded by holly, berries and warm fairy lights"
+                  src="/hero.svg"
+                  alt="A parchment letter with a wax seal beneath floating candles and a crescent moon"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
@@ -120,7 +120,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       Someone has made something for you
                     </p>
                     <p className="text-xs text-[#FAF5EB]/85">
-                      Sealed envelope arrival · 24 wrapped doors inside
+                      Sealed envelope arrival · 31 sealed doors inside
                     </p>
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="grid md:grid-cols-3 gap-6">
               <div className="rounded-2xl bg-white/85 border border-[#4A0E1B]/10 p-6 space-y-2.5">
                 <p className="font-display text-sm font-semibold text-[#9E1B24]">
-                  01. Wrap twenty-four surprises
+                  01. Seal thirty-one surprises
                 </p>
                 <h3 className="font-display text-xl font-semibold text-[#3C0B17]">
                   Messages, photos, clips &amp; vouchers
@@ -168,7 +168,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   A sealed envelope in their browser
                 </h3>
                 <p className="text-sm text-[#4A0E1B]/80 leading-relaxed">
-                  No passwords or app downloads for your recipient. They break the wax seal to see their name, your star signature, and all twenty-four wrapped doors.
+                  No passwords or app downloads for your recipient. They break the wax seal to see their name, your star signature, and all thirty-one doors.
                 </p>
               </div>
 
@@ -233,8 +233,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       <footer className="border-t border-[#4A0E1B]/12 py-6 px-4 sm:px-6 text-xs text-[#4A0E1B]/70">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          <span>Little Doors · Personalised Christmas Advent Calendars</span>
-          <span>Made for 1–24 December 2026</span>
+          <span>Little Doors · Enchanted December Calendars</span>
+          <span>Made for 1–31 December 2026</span>
         </div>
       </footer>
     </div>

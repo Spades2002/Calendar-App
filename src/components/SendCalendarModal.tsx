@@ -38,7 +38,7 @@ export const SendCalendarModal: React.FC<SendCalendarModalProps> = ({
       try {
         await navigator.share({
           title: `A Little Doors calendar for ${calendar.recipient_name}`,
-          text: `${calendar.sender_name} has made a personalised advent calendar for ${calendar.recipient_name}.`,
+          text: `${calendar.sender_name} has made a personalised calendar of little doors for ${calendar.recipient_name}.`,
           url: shareUrl,
         });
       } catch {
@@ -69,7 +69,7 @@ export const SendCalendarModal: React.FC<SendCalendarModalProps> = ({
                 : `Send to ${calendar.recipient_name}`}
             </h2>
             <p className="text-xs text-[#4A0E1B]/75 mt-1 tabular-nums">
-              {filledCount} of 24 doors filled · You can keep editing doors after sending
+              {filledCount} of 31 doors filled · You can keep editing doors after sending
             </p>
           </div>
           <button
@@ -87,7 +87,7 @@ export const SendCalendarModal: React.FC<SendCalendarModalProps> = ({
             <p className="text-sm text-[#2B0B13]/85 leading-relaxed">
               This will activate a private, unguessable link for {calendar.recipient_name}. She will not need an account or app store download — her sealed envelope opens straight in the browser, and each door unlocks at midnight in her local time zone.
             </p>
-            {filledCount < 24 && (
+            {filledCount < 31 && (
               <p className="text-xs text-[#4A0E1B]/80 bg-[#F3E8D6] rounded-xl px-3.5 py-2.5 border border-[#C89B3C]/30">
                 Any empty unlocked doors will say a surprise is on its way until you fill them.
               </p>

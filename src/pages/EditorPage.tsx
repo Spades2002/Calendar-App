@@ -1,3 +1,4 @@
+import {BIG_DAY} from '../lib/time';
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {
   ArrowLeft,
@@ -394,18 +395,18 @@ export const EditorPage: React.FC<EditorPageProps> = ({
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-[#4A0E1B]/10">
-            {/* 24-Door Progress Bar */}
+            {/* 31-Door Progress Bar */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-medium text-[#3C0B17]">
                 <span>Calendar progress</span>
                 <span className="tabular-nums font-semibold">
-                  {filledCount} of 24 doors filled
+                  {filledCount} of 31 doors filled
                 </span>
               </div>
               <div className="h-2.5 rounded-full bg-[#4A0E1B]/10 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-[#153827] transition-all duration-300"
-                  style={{width: `${(filledCount / 24) * 100}%`}}
+                  style={{width: `${(filledCount / 31) * 100}%`}}
                 />
               </div>
             </div>
@@ -431,8 +432,8 @@ export const EditorPage: React.FC<EditorPageProps> = ({
           </div>
         </section>
 
-        {/* 24 Doors Editor Grid */}
-        <section aria-label="Edit 24 doors" className="space-y-3">
+        {/* 31 Doors Editor Grid */}
+        <section aria-label="Edit 31 doors" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A0E1B]/75">
             <span>Tap any door to add or edit a message, photo, video, voice note or voucher.</span>
             <span>Photos compressed · Videos max 25 MB · Voice notes max 5 MB</span>
@@ -443,7 +444,7 @@ export const EditorPage: React.FC<EditorPageProps> = ({
               const meta = getDoorTypeMeta(door.content_type);
               const Icon = meta.icon;
               const isFilled = door.content_type !== 'empty';
-              const isBigDay = door.door_number === 24;
+              const isBigDay = door.door_number === BIG_DAY;
 
               return (
                 <button
@@ -498,7 +499,7 @@ export const EditorPage: React.FC<EditorPageProps> = ({
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>{isBigDay ? 'The big day' : meta.label}</span>
+                      <span>{isBigDay ? 'Graduation day' : meta.label}</span>
                     </div>
 
                     {(door.title || door.text_content) && (

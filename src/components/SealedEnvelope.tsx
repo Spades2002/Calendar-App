@@ -28,7 +28,7 @@ export const SealedEnvelope: React.FC<SealedEnvelopeProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-[#2B0811] via-[#420E1B] to-[#122D20] text-[#FAF5EB] flex flex-col overflow-hidden">
+    <div className="relative min-h-screen bg-gradient-to-b from-[#2B0811] via-[#420E1B] to-[#141233] text-[#FAF5EB] flex flex-col overflow-hidden">
       <FairyLights className="relative z-20" />
       <Snowfall />
 
@@ -79,7 +79,7 @@ export const SealedEnvelope: React.FC<SealedEnvelopeProps> = ({
             {/* Wax seal interactive trigger */}
             <div className="px-6 sm:px-9 py-8 flex flex-col items-center text-center bg-[#FAF5EB]">
               <p className="text-sm text-[#4A0E1B]/75 max-w-xs leading-relaxed">
-                Twenty-four little doors, wrapped and waiting for December.
+                Thirty-one enchanted doors, sealed until their day arrives.
               </p>
 
               <motion.button
