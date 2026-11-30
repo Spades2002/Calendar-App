@@ -157,12 +157,23 @@ export const DoorEditorModal: React.FC<DoorEditorModalProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [title, textContent, voucherCode, contentType]);
 
+  // Closing within the autosave delay must not lose typed text
+  const handleClose = () => {
+    const dirty =
+      title.trim() !== (door.title ?? '') ||
+      textContent.trim() !== (door.text_content ?? '') ||
+      voucherCode.trim() !== (door.voucher_code ?? '');
+    if (dirty) void persistDoor();
+    onClose();
+  };
+
   const handleSelectType = async (nextType: DoorContentType) => {
     if (nextType === contentType) return;
     // If switching away from a media type and media exists, warn or clear media cleanly
     const isMediaType = (t: DoorContentType) =>
       t === 'photo' || t === 'video' || t === 'voice_note';
     if (mediaPath && isMediaType(contentType) && nextType !== contentType) {
+      if (!window.confirm('Changing the type will delete the file in this door. Continue?')) return;
       await calendarService.removeDoorMedia(mediaPath);
       setMediaPath(null);
       setMediaMime(null);
@@ -251,10 +262,11 @@ export const DoorEditorModal: React.FC<DoorEditorModalProps> = ({
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({audio: true});
-      const mimeType = MediaRecorder.isTypeSupported('audio/webm')
-        ? 'audio/webm'
-        : MediaRecorder.isTypeSupported('audio/mp4')
-          ? 'audio/mp4'
+      // Prefer MP4: it plays on the widest range of phones
+      const mimeType = MediaRecorder.isTypeSupported('audio/mp4')
+        ? 'audio/mp4'
+        : MediaRecorder.isTypeSupported('audio/webm')
+          ? 'audio/webm'
           : '';
       const recorder = mimeType
         ? new MediaRecorder(stream, {mimeType})
@@ -272,7 +284,8 @@ export const DoorEditorModal: React.FC<DoorEditorModalProps> = ({
         if (recordTimerRef.current) window.clearInterval(recordTimerRef.current);
         setIsRecording(false);
 
-        const actualMime = recorder.mimeType || 'audio/webm';
+        // Strip codec suffixes, which the storage bucket's type list would reject
+        const actualMime = (recorder.mimeType || 'audio/webm').split(';')[0];
         const blob = new Blob(recordedChunksRef.current, {type: actualMime});
         if (blob.size === 0) return;
 
@@ -366,7 +379,7 @@ export const DoorEditorModal: React.FC<DoorEditorModalProps> = ({
       aria-modal="true"
       aria-labelledby="door-editor-title"
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4"
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -401,7 +414,7 @@ export const DoorEditorModal: React.FC<DoorEditorModalProps> = ({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="Close editor"
             className="min-h-[44px] min-w-[44px] -mr-2 flex items-center justify-center rounded-xl text-[#4A0E1B]/70 hover:text-[#4A0E1B] hover:bg-[#4A0E1B]/8"
           >

@@ -100,4 +100,4 @@ A mobile-first, personalised 24-door digital Christmas advent calendar that you 
 - **Photos**: Automatically resized and compressed in the browser before uploading.
 - **Videos**: Maximum **25 MB** per clip.
 - **Voice notes**: Maximum **5 MB** per clip.
-- **Storage counter**: Shown inside the calendar editor against Supabase's 500 MB free storage allowance.
+- **Storage counter**: Shown inside the calendar editor against Supabase's 1 GB free storage allowance.

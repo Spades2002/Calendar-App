@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
   const {data: calendar, error: calError} = await admin
     .from('calendars')
     .select(
-      'id, recipient_name, sender_name, is_sent, recipient_timezone, envelope_opened_at'
+      'id, creator_id, recipient_name, sender_name, is_sent, recipient_timezone, envelope_opened_at'
     )
     .eq('share_token', token)
     .eq('is_sent', true)
@@ -129,9 +129,19 @@ Deno.serve(async (req) => {
     return jsonResponse({error: 'We could not find a calendar at this link.'}, 404);
   }
 
+  // The creator testing their own link must not record anything for the recipient
+  const jwt = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
+  const isCreator = jwt
+    ? (await admin.auth.getUser(jwt)).data.user?.id === calendar.creator_id
+    : false;
+
+  // Only sign files stored inside this calendar's own folder
+  const ownsMedia = (path: string) =>
+    path.startsWith(`${calendar.creator_id}/${calendar.id}/`);
+
   // Save recipient timezone on first open and keep it fixed thereafter
   let effectiveTimezone = calendar.recipient_timezone as string | null;
-  if (!effectiveTimezone && payload.timezone) {
+  if (!effectiveTimezone && payload.timezone && !isCreator) {
     const validatedTz = validateTimeZone(payload.timezone);
     await admin
       .from('calendars')
@@ -153,7 +163,7 @@ Deno.serve(async (req) => {
   const serverNowIso = new Date(serverNowMs).toISOString();
 
   if (payload.action === 'open_envelope') {
-    if (!calendar.envelope_opened_at) {
+    if (!calendar.envelope_opened_at && !isCreator) {
       await admin
         .from('calendars')
         .update({envelope_opened_at: serverNowIso})
@@ -201,7 +211,7 @@ Deno.serve(async (req) => {
     }
 
     let openedAt = door.opened_at;
-    if (!openedAt) {
+    if (!openedAt && !isCreator) {
       await admin
         .from('doors')
         .update({opened_at: serverNowIso})
@@ -214,6 +224,7 @@ Deno.serve(async (req) => {
     let mediaUrl: string | null = null;
     if (
       door.media_path &&
+      ownsMedia(door.media_path) &&
       (door.content_type === 'photo' ||
         door.content_type === 'video' ||
         door.content_type === 'voice_note')
@@ -273,6 +284,7 @@ Deno.serve(async (req) => {
       let mediaUrl: string | null = null;
       if (
         door.media_path &&
+        ownsMedia(door.media_path) &&
         (door.content_type === 'photo' ||
           door.content_type === 'video' ||
           door.content_type === 'voice_note')

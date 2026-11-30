@@ -418,7 +418,7 @@ export const EditorPage: React.FC<EditorPageProps> = ({
                   <span>Storage used</span>
                 </span>
                 <span className="tabular-nums text-[#4A0E1B]/80">
-                  {formatBytes(totalAccountStorageBytes)} of 500 MB ({formatBytes(calendarStorageBytes)} here)
+                  {formatBytes(totalAccountStorageBytes)} of 1 GB ({formatBytes(calendarStorageBytes)} here)
                 </span>
               </div>
               <div className="h-2.5 rounded-full bg-[#4A0E1B]/10 overflow-hidden">
