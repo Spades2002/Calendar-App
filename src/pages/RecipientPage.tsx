@@ -36,7 +36,7 @@ export const RecipientPage: React.FC<RecipientPageProps> = ({token, onGoHome}) =
       const tz = detectBrowserTimeZone();
       const response = await calendarService.fetchRecipientCalendar(token, tz);
       setData(response);
-      setEnvelopeOpened(response.calendar.envelope_opened);
+      setEnvelopeOpened((prev) => prev || response.calendar.envelope_opened);
     } catch (err) {
       setError(
         err instanceof Error
@@ -112,7 +112,8 @@ export const RecipientPage: React.FC<RecipientPageProps> = ({token, onGoHome}) =
     );
   }
 
-  if (error || !data) {
+  // A failed background refresh keeps the calendar already on screen
+  if (!data) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-[#2B0811] to-[#122D20] text-[#FAF5EB] flex flex-col">
         <FairyLights />

@@ -12,11 +12,13 @@ import {isSupabaseConfigured, supabase, supabaseAnonKey, supabaseUrl} from './su
 
 async function callRecipientEdgeFunction<T>(body: Record<string, unknown>): Promise<T> {
   const endpoint = `${supabaseUrl.replace(/\/$/, '')}/functions/v1/recipient-calendar`;
+  const session = supabase ? (await supabase.auth.getSession()).data.session : null;
   const res = await fetch(endpoint, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       apikey: supabaseAnonKey,
+      ...(session ? {Authorization: `Bearer ${session.access_token}`} : {}),
     },
     body: JSON.stringify(body),
   });

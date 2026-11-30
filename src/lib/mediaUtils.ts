@@ -1,6 +1,6 @@
 export const MAX_VIDEO_BYTES = 25 * 1024 * 1024; // 25 MB
 export const MAX_VOICE_BYTES = 5 * 1024 * 1024; // 5 MB
-export const FREE_STORAGE_ALLOWANCE_BYTES = 500 * 1024 * 1024; // 500 MB free Supabase tier indicator
+export const FREE_STORAGE_ALLOWANCE_BYTES = 1024 * 1024 * 1024; // 1 GB free Supabase tier indicator
 
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB';

@@ -31,6 +31,13 @@
   </head>
   <body class="bg-[#FAF5EB] text-[#2B0B13] antialiased selection:bg-[#9E1B24] selection:text-[#FAF5EB]">
     <div id="root"></div>
+    <script>
+      // On a private link, drop the manifest so "Add to Home Screen" saves this URL, not "/"
+      if (location.pathname.indexOf('/c/') === 0) {
+        var m = document.querySelector('link[rel="manifest"]');
+        if (m) m.remove();
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -80,7 +80,8 @@ export const CalendarBoard: React.FC<CalendarBoardProps> = ({
       return;
     }
 
-    if (door.is_opened) {
+    // Real recipients re-request opened doors, as media links expire after 5 minutes
+    if (door.is_opened && isPreview) {
       setSelectedDoor(door);
       return;
     }
