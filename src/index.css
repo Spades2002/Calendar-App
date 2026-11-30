@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  .font-handwritten {
+    font-family: var(--font-script);
+  }
+
+  /* Tabular numerals for countdowns, door numbers & storage readouts */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Accessible focus styling */
+  :focus-visible {
+    outline: 2px solid #E2BA64;
+    outline-offset: 2px;
+  }
+}
+
+/* Gentle snowfall animation */
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(18px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes fairy-glow {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+}
+
+.animate-snow {
+  animation: snowfall-drift linear infinite;
+}
+
+.animate-fairy-bulb {
+  animation: fairy-glow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-snow {
+    animation: none !important;
+    display: none !important;
+  }
+
+  .animate-fairy-bulb {
+    animation: none !important;
+    opacity: 0.9 !important;
+  }
+}
+
+/* Subtle paper grain pattern via radial micro-dots */
+.paper-texture {
+  background-image: radial-gradient(rgba(74, 14, 27, 0.04) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* Safe area padding helper for mobile bottom bars */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
